@@ -4,11 +4,12 @@ import styles from './Button.module.scss';
 type ButtonProps = {
   children: ReactNode | ReactNode[],
   className?: string,
+  clickHandler?: () => void,
 }
 
-export const Button = ({ children, className }: ButtonProps) => {
+export const Button = ({ children, className, clickHandler }: ButtonProps) => {
   return (
-    <button className={`${styles.button} ${className}`}>
+    <button onClick={clickHandler} className={`${styles.button} ${className}`}>
       { children }
     </button>
   )

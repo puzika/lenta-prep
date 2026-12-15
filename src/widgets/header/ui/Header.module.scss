@@ -6,17 +6,9 @@
 }
 
 .header__content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-s);
   max-width: var(--mx-container-width);
   margin: 0 auto;
   padding: var(--padding-vertical-s);
-}
-
-.header__main {
-  display: flex;
-  gap: var(--gap-m);
 }
 
 .header__logo {
@@ -28,5 +20,12 @@
   height: 100%;
   width: fit-content;
   object-fit: contain;
+}
+
+.header__catalogBtn span:first-of-type {
+  display: flex;
+  align-items: center;
+  font-size: 2rem;
+  margin-right: .4rem;
 }
 

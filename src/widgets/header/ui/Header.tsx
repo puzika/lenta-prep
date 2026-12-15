@@ -1,13 +1,16 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { Button } from '@/shared/ui/button/Button';
+import { FlexContainer } from '@/shared/ui/flex-container/FlexContainer';
+import { TfiMenuAlt } from "react-icons/tfi";
 import logo from 'public/logo.png';
 import styles from "./Header.module.scss";
 
 export const Header = () => {
   return (
     <header className={styles.header}>
-      <div className={styles.header__content}>
-        <div className={styles.header__main}>
+      <FlexContainer direction='column' gap={"var(--gap-s)"} className={styles.header__content}>
+        <FlexContainer gap={"var(--gap-m)"}>
           <Link className={styles.header__logo} href={"/"}>
             <Image 
               className={styles.header__img}
@@ -16,8 +19,14 @@ export const Header = () => {
               loading='eager'
             />
           </Link>
-        </div>
-      </div>
+          <FlexContainer gap={"var(--gap-xs)"}>
+            <Button className={styles.header__catalogBtn}>
+              <span><TfiMenuAlt /></span>
+              <span>Каталог</span>
+            </Button>
+          </FlexContainer>
+        </FlexContainer>
+      </FlexContainer>
     </header>
   )
 }

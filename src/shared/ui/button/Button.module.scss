@@ -13,4 +13,10 @@
   border: none;
   border-radius: var(--radius-m);
   outline: none;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+
+.button:hover {
+  background-color: var(--clr-brand-orange-dk);
 }

@@ -28,6 +28,7 @@ body {
 
 .color-variables {
     --clr-brand-orange: #ff7500;
+    --clr-brand-orange-dk: #d95e00;
     --clr-neutral-white: #ffffff;
 }
 
@@ -37,6 +38,9 @@ body {
 }
 
 .gap-variables {
+    --gap-xxxs: .4rem;
+    --gap-xxs: .8rem;
+    --gap-xs: 1.6rem;
     --gap-s: 2.4rem;
     --gap-m: 3.2rem;
 }
