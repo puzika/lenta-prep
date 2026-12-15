@@ -1,0 +1,40 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 62.5%;
+}
+
+body {
+    font-size: 1.6rem;
+    font-family: Arial, Helvetica, sans-serif
+}
+
+.width-variables {
+    --mx-container-width: 132rem;
+}
+
+.height-variables {
+    --height-xs: 3.2rem;
+    --height-s: 4rem;
+    --height-m: 4.8rem;
+    --height-l: 5.6rem;
+}
+
+.color-variables {
+    --clr-brand-orange: #ff7500;
+}
+
+.padding-variables {
+    --padding-vertical-s: 2.4rem;
+}
+
+.gap-variables {
+    --gap-s: 2.4rem;
+    --gap-m: 3.2rem;
+}

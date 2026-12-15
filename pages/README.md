@@ -1,0 +1,1 @@
+# This is a stub folder to prevent Next.js from treating the FSD pages folder as a pages-router directory 

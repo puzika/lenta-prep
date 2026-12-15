@@ -1,0 +1,31 @@
+.header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  border-bottom: .1rem solid #e9e9e9;
+}
+
+.header__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-s);
+  max-width: var(--mx-container-width);
+  margin: 0 auto;
+  padding: var(--padding-vertical-s);
+}
+
+.header__main {
+  display: flex;
+  gap: var(--gap-m);
+}
+
+.header__logo {
+  height: var(--height-m);
+}
+
+.header__img {
+  height: 100%;
+  width: fit-content;
+  object-fit: contain;
+}
+
