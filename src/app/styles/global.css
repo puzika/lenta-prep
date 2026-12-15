@@ -31,6 +31,8 @@ body {
     --clr-brand-orange-dk: #d95e00;
     --clr-neutral-white: #ffffff;
     --clr-neutral-grey: #c5c5c5;
+    --clr-neutral-grey-dk: #ababab;
+    --clr-neutral-grey-dkr: #666666;
 }
 
 .padding-variables {
