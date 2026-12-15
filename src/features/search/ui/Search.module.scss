@@ -1,0 +1,30 @@
+.search {
+  flex: 1;
+  border: .1rem solid var(--clr-neutral-grey);
+  border-radius: var(--radius-m);
+}
+
+.search__label,
+.search__container {
+  height: 100%;
+}
+
+.search__field {
+  flex: 1;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  font-size: inherit;
+  font-family: inherit;
+  color: inherit;
+  padding: .8rem 1.6rem;
+}
+
+.search__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  padding-right: 1.6rem;
+  cursor: pointer;
+}

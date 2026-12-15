@@ -1,0 +1,22 @@
+.button {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  height: var(--height-m);
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: bold;
+  color: var(--clr-neutral-white);
+  background-color: var(--clr-brand-orange);
+  padding: var(--padding-horizontal-s);
+  border: none;
+  border-radius: var(--radius-m);
+  outline: none;
+  cursor: pointer;
+  transition: background-color .2s;
+}
+
+.button:hover {
+  background-color: var(--clr-brand-orange-dk);
+}

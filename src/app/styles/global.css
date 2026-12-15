@@ -15,6 +15,12 @@ body {
     font-family: Arial, Helvetica, sans-serif
 }
 
+a:link,
+a:visited {
+  color: currentColor;
+  text-decoration: none;
+}
+
 .width-variables {
     --mx-container-width: 132rem;
 }
@@ -28,13 +34,29 @@ body {
 
 .color-variables {
     --clr-brand-orange: #ff7500;
+    --clr-brand-orange-dk: #d95e00;
+    --clr-neutral-white: #ffffff;
+    --clr-neutral-grey: #c5c5c5;
+    --clr-neutral-grey-dk: #ababab;
+    --clr-neutral-grey-dkr: #666666;
 }
 
 .padding-variables {
-    --padding-vertical-s: 2.4rem;
+    --padding-vertical-s: 2.4rem 0;
+    --padding-horizontal-s: 0 2.4rem;
 }
 
 .gap-variables {
+    --gap-xxxs: .4rem;
+    --gap-xxs: .8rem;
+    --gap-xs: 1.6rem;
     --gap-s: 2.4rem;
     --gap-m: 3.2rem;
+}
+
+.radius-variables {
+    --radius-s: .8rem;
+    --radius-m: 1.6rem;
+    --radius-l: 2.4rem;
+    --radius-xl: 3.2rem;
 }
