@@ -11,6 +11,11 @@
   padding: var(--padding-vertical-s);
 }
 
+.header__container {
+  width: 100%;
+  max-width: 75rem;
+}
+
 .header__logo {
   height: var(--height-m);
   padding-top: .6rem;
