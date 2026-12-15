@@ -59,3 +59,13 @@
 .header__actionLabel {
   font-size: 1.2rem;
 }
+
+.header__categories {
+  list-style: none;
+  display: flex;
+  gap: var(--gap-xxs);
+}
+
+.header__categoryLink {
+  padding: .4rem .8rem;
+}
