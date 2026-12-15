@@ -28,13 +28,22 @@ body {
 
 .color-variables {
     --clr-brand-orange: #ff7500;
+    --clr-neutral-white: #ffffff;
 }
 
 .padding-variables {
-    --padding-vertical-s: 2.4rem;
+    --padding-vertical-s: 2.4rem 0;
+    --padding-horizontal-s: 0 2.4rem;
 }
 
 .gap-variables {
     --gap-s: 2.4rem;
     --gap-m: 3.2rem;
+}
+
+.radius-variables {
+    --radius-s: .8rem;
+    --radius-m: 1.6rem;
+    --radius-l: 2.4rem;
+    --radius-xl: 3.2rem;
 }

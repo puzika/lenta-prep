@@ -13,6 +13,7 @@ export const Header = () => {
               className={styles.header__img}
               src={logo}
               alt={"Logo"}
+              loading='eager'
             />
           </Link>
         </div>

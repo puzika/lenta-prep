@@ -8,7 +8,7 @@ type RootLayoutProps = {
 export const RootLayout = ({ children }: RootLayoutProps) => {
   return (
     <html>
-      <body className="width-variables color-variables height-variables padding-variables gap-variables">
+      <body className="width-variables color-variables height-variables padding-variables gap-variables radius-variables">
         {children}
       </body>
     </html>
