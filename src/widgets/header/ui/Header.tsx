@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { PaddedContainer } from '@/shared/ui/padded-container/PaddedContainer';
 import { Button } from '@/shared/ui/button/Button';
 import { FlexContainer } from '@/shared/ui/flex-container/FlexContainer';
 import { Search } from '@/features/search';
@@ -26,64 +27,66 @@ const CATEGORIES = {
 export const Header = () => {
   return (
     <header className={styles.header}>
-      <FlexContainer direction='column' gap={"var(--gap-s)"} className={styles.header__content}>
-        <FlexContainer gap={"var(--gap-m)"}>
-          <Link className={styles.header__logo} href={"/"}>
-            <Image 
-              className={styles.header__img}
-              src={logo}
-              alt={"Logo"}
-              loading='eager'
-            />
-          </Link>
-          <FlexContainer className={styles.header__container} gap={"var(--gap-xs)"}>
-            <Button className={styles.header__catalogBtn}>
-              <span><TfiMenuAlt /></span>
-              <span>Каталог</span>
-            </Button>
-            <Search />
-          </FlexContainer>
-          <FlexContainer gap={"var(--gap-xxs)"}>
-            <div className={styles.header__action}>
-              <Link href={"/servies"}>
-                <FlexContainer className={styles.header__actionContent} direction="column">
-                  <span className={clsx(styles.header__actionIcon, styles.header__actionIconServices)}>
-                    <BiSolidWrench />
-                  </span>
-                  <span className={styles.header__actionLabel}>Услуги</span>
-                </FlexContainer>
-              </Link>
-            </div>
-            <div className={styles.header__action}>
-              <Link href={'/cart'}>
-                <FlexContainer direction="column" className={styles.header__actionContent}>
+      <PaddedContainer>
+        <FlexContainer direction='column' gap={"var(--gap-s)"} className={styles.header__content}>
+          <FlexContainer gap={"var(--gap-m)"}>
+            <Link className={styles.header__logo} href={"/"}>
+              <Image 
+                className={styles.header__img}
+                src={logo}
+                alt={"Logo"}
+                loading='eager'
+              />
+            </Link>
+            <FlexContainer className={styles.header__container} gap={"var(--gap-xs)"}>
+              <Button className={styles.header__catalogBtn}>
+                <span><TfiMenuAlt /></span>
+                <span>Каталог</span>
+              </Button>
+              <Search />
+            </FlexContainer>
+            <FlexContainer gap={"var(--gap-xxs)"}>
+              <div className={styles.header__action}>
+                <Link href={"/servies"}>
+                  <FlexContainer className={styles.header__actionContent} direction="column">
+                    <span className={clsx(styles.header__actionIcon, styles.header__actionIconServices)}>
+                      <BiSolidWrench />
+                    </span>
+                    <span className={styles.header__actionLabel}>Услуги</span>
+                  </FlexContainer>
+                </Link>
+              </div>
+              <div className={styles.header__action}>
+                <Link href={'/cart'}>
+                  <FlexContainer direction="column" className={styles.header__actionContent}>
+                    <span className={styles.header__actionIcon}>
+                      <BiSolidCart />
+                    </span>
+                    <span className={styles.header__actionLabel}>Корзина</span>
+                  </FlexContainer>
+                </Link>
+              </div>
+              <div className={styles.header__action}>
+                <FlexContainer direction='column' className={styles.header__actionContent}>
                   <span className={styles.header__actionIcon}>
-                    <BiSolidCart />
+                    <BiSolidUser />
                   </span>
-                  <span className={styles.header__actionLabel}>Корзина</span>
+                  <span className={styles.header__actionLabel}>Профиль</span>
                 </FlexContainer>
-              </Link>
-            </div>
-            <div className={styles.header__action}>
-              <FlexContainer direction='column' className={styles.header__actionContent}>
-                <span className={styles.header__actionIcon}>
-                  <BiSolidUser />
-                </span>
-                <span className={styles.header__actionLabel}>Профиль</span>
-              </FlexContainer>
-            </div>
+              </div>
+            </FlexContainer>
           </FlexContainer>
+          <ul className={styles.header__categories}>
+            {
+              Object.entries(CATEGORIES).map(([key, val]) => (
+                <li key={key}>
+                  <Link className={styles.header__categoryLink} href={key}>{val}</Link>
+                </li>
+              ))
+            }
+          </ul>
         </FlexContainer>
-        <ul className={styles.header__categories}>
-          {
-            Object.entries(CATEGORIES).map(([key, val]) => (
-              <li key={key}>
-                <Link className={styles.header__categoryLink} href={key}>{val}</Link>
-              </li>
-            ))
-          }
-        </ul>
-      </FlexContainer>
+      </PaddedContainer>
     </header>
   )
 }

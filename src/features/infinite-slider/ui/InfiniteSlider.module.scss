@@ -1,0 +1,22 @@
+.infiniteSlider {
+  position: relative;
+  width: 100%;
+}
+
+.infiniteSlider__images {
+  display: flex;
+  flex-wrap: nowrap;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.infiniteSlider__imgContainer {
+  position: relative;
+  height: 24rem;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.infiniteSlider__img {
+  object-fit: cover;
+}

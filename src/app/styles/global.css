@@ -43,6 +43,7 @@ a:visited {
 
 .padding-variables {
     --padding-vertical-s: 2.4rem 0;
+    --padding-vertical-xxl: 5.6rem 0;
     --padding-horizontal-s: 0 2.4rem;
 }
 
@@ -52,6 +53,9 @@ a:visited {
     --gap-xs: 1.6rem;
     --gap-s: 2.4rem;
     --gap-m: 3.2rem;
+    --gap-l: 4rem;
+    --gap-xl: 4.8rem;
+    --gap-xxl: 5.6rem;
 }
 
 .radius-variables {
