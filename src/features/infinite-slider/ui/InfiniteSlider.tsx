@@ -19,18 +19,23 @@ const IMAGES = [
 
 type SliderButtonProps = {
   direction: 'prev' | 'next',
+  clickHandler?: () => void,
+  isDisabled?: boolean,
 }
 
-const SliderButton = ({ direction }: SliderButtonProps) => {
-  if (direction === 'prev') return (
-    <button className={clsx(styles.infiniteSlider__btn, styles.infiniteSlider__btnPrev)}>
-      <IoIosArrowBack />
-    </button>
-  )
+const SliderButton = ({ direction, clickHandler, isDisabled }: SliderButtonProps) => {
+  const isPrev = direction === 'prev';
 
   return (
-    <button className={clsx(styles.infiniteSlider__btn, styles.infiniteSlider__btnNext)}>
-      <IoIosArrowForward />
+    <button
+      onClick={clickHandler} 
+      className={clsx(
+        styles.infiniteSlider__btn, 
+        isPrev ? styles.infiniteSlider__btnPrev : styles.infiniteSlider__btnNext,
+        { [styles.infiniteSlider__btnDisabled]: isDisabled }
+      )}
+    >
+      { isPrev ? <IoIosArrowBack /> : <IoIosArrowForward /> }
     </button>
   )
 }
