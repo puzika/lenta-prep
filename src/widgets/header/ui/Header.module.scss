@@ -2,7 +2,9 @@
   position: sticky;
   top: 0;
   width: 100%;
+  background-color: var(--clr-neutral-white);
   border-bottom: .1rem solid #e9e9e9;
+  z-index: 10;
 }
 
 .header__content {

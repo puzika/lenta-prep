@@ -1,1 +1,0 @@
-export { InfiniteSlider } from "./ui/InfiniteSlider";

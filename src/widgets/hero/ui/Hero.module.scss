@@ -6,3 +6,15 @@
   max-width: var(--mx-container-width);
   margin: 0 auto;
 }
+
+.hero__banner {
+  position: relative;
+  width: 100%;
+  height: 24rem;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.hero__bannerImg {
+  object-fit: cover;
+}
