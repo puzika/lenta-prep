@@ -15,7 +15,21 @@
 }
 
 .slider__elem {
+  position: relative;
   min-width: calc((100% - (var(--slides-visible) - 1) * var(--slider-gap)) / var(--slides-visible));
+}
+
+.slider__edge {
+  position: absolute;
+  top: 0;
+}
+
+.slider__edgeFirst {
+  left: 0;
+}
+
+.slider__edgeLast {
+  right: 0;
 }
 
 .slider__btn {

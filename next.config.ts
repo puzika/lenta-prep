@@ -8,6 +8,16 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: {
     agentUpgrade: false,
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'media.domlenta.ru',
+        port: '',
+        pathname: '/cms/banners/**',
+      }
+    ]
   }
 };
 

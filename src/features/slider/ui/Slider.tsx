@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { type ReactNode, Children } from 'react';
 import { IoIosArrowBack } from "react-icons/io";
 import { IoIosArrowForward } from 'react-icons/io';
+import { useObserveSlider } from './Slider.observer';
 import clsx from 'clsx';
 import styles from './Slider.module.scss';
 
@@ -38,7 +39,15 @@ type SliderProps = {
 }
 
 export const Slider = ({ children, slidesVisible = 1, gap = 0 }: SliderProps) => {
+  const slidesTotal = Children.count(children);
   const [currSlide, setCurrSlide] = useState<number>(0);
+  const { 
+    leftDisabled, 
+    rightDisabled, 
+    leftEdgeRef,
+    rightEdgeRef,
+    rootRef
+  } = useObserveSlider();
 
   const handleMoveLeft = () => {
     if (currSlide === 0) return;
@@ -47,31 +56,36 @@ export const Slider = ({ children, slidesVisible = 1, gap = 0 }: SliderProps) =>
   }
 
   const handleMoveRight = () => {
-    if (currSlide === Children.count(children) - slidesVisible) return;
+    if (currSlide === slidesTotal - slidesVisible) return;
     
     setCurrSlide(currSlide + 1);
   }
 
   return (
-    <div className={styles.slider}>
+    <div 
+      ref={rootRef}
+      className={styles.slider}
+      style={{ 
+        "--slider-gap": `${gap}rem`, 
+        "--slides-visible": slidesVisible,
+        "--slide-curr": currSlide,
+      }} 
+    >
       <div className={styles.slider__contentWrapper}>
-        <div 
-          style={{ 
-            "--slider-gap": `${gap}rem`, 
-            "--slides-visible": slidesVisible,
-            "--slide-curr": currSlide,
-          }} 
-          className={styles.slider__content}
-        >
+        <div className={styles.slider__content}>
           {
-            Children.map(children, child => (
-              <div className={styles.slider__elem}>{ child }</div>
+            Children.map(children, (child, idx) => (
+              <div className={styles.slider__elem}>
+              { child }
+              { idx === 0 && <div ref={leftEdgeRef} className={clsx(styles.slider__edge, styles.slider__edgeFirst)}></div> }
+              { idx === slidesTotal - 1 && <div ref={rightEdgeRef} className={clsx(styles.slider__edge, styles.slider__edgeLast)}></div>}
+              </div>
             ))
           }
         </div>
       </div>
-      <SliderButton clickHandler={handleMoveLeft} direction='prev' />
-      <SliderButton clickHandler={handleMoveRight} direction='next' />
+      <SliderButton isDisabled={leftDisabled} clickHandler={handleMoveLeft} direction='prev' />
+      <SliderButton isDisabled={rightDisabled} clickHandler={handleMoveRight} direction='next' />
     </div>
   )
 }
