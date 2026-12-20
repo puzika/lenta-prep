@@ -1,9 +1,9 @@
-import { Header } from "@/widgets/header"
+import { Hero } from "@/widgets/hero"
 
 export const MainPage = () => {
   return (
-    <>
-      <Header />
-    </>
+    <main>
+      <Hero />
+    </main>
   )
 }
