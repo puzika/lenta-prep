@@ -16,6 +16,12 @@ const nextConfig: NextConfig = {
         hostname: 'media.domlenta.ru',
         port: '',
         pathname: '/cms/banners/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.dummyjson.com',
+        port: '',
+        pathname: '/product-images/**'
       }
     ]
   }
