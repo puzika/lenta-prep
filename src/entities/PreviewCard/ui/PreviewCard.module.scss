@@ -1,0 +1,43 @@
+.previewCard {
+  background-color: var(--clr-neutral-white);
+  height: 100%;
+  padding: var(--padding-xs);
+  border: .1rem solid var(--clr-neutral-grey-lt);
+  border-radius: var(--radius-m);
+}
+
+.previewCard__imgWrapper {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.previewCard__img {
+  object-fit: cover;
+}
+
+.previewCard__details {
+  flex: 1;
+}
+
+.previewCard__stock {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .4rem 0;
+  color: #008c33;
+}
+
+.previewCard__stockIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.7rem;
+}
+
+.previewCard__stockUnit {
+  font-size: 1.4rem;
+}
+
+.previewCard__price {
+  margin-top: auto;
+}
