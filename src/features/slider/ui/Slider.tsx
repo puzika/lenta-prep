@@ -25,6 +25,7 @@ const SliderButton = ({ direction, clickHandler, isDisabled }: SliderButtonProps
         isPrev ? styles.slider__btnPrev : styles.slider__btnNext,
         { [styles.slider__btnDisabled]: isDisabled }
       )}
+      data-testid={isPrev ? 'prev-button' : 'next-button'}
     >
       { isPrev ? <IoIosArrowBack /> : <IoIosArrowForward /> }
     </button>
@@ -70,6 +71,7 @@ export const Slider = ({ children, slidesVisible = 1, gap = 0 }: SliderProps) =>
         "--slides-visible": slidesVisible,
         "--slide-curr": currSlide,
       }} 
+      data-testid="slider"
     >
       <div className={styles.slider__contentWrapper}>
         <div className={styles.slider__content}>
