@@ -4,6 +4,7 @@ import { FlexContainer } from "@/shared/ui/flex-container/FlexContainer";
 import { Slider } from "@/features/slider/ui/Slider";
 import { PreviewCard } from "@/entities/PreviewCard";
 import { PreviewCardSkeleton } from "@/entities/PreviewCard/ui/PreviewCard.skeleton";
+import { CustomError } from "@/shared/ui/custom-error/CustomError";
 import styles from './PopularProducts.module.scss';
 
 const PopularProductsSkeleton = () => {
@@ -40,9 +41,11 @@ export const PopularProducts = () => {
       <PaddedContainer>
         <FlexContainer className={styles.popularProducts__content} direction="column" gap={'var(--gap-s)'}>
           <h2 className={styles.popularProducts__heading}>Популярные товары</h2>
-          <Suspense fallback={<PopularProductsSkeleton />}>
-            <PopularProductsContent />
-          </Suspense>
+          <CustomError label="Something went terribly wrong">
+            <Suspense fallback={<PopularProductsSkeleton />}>
+              <PopularProductsContent />
+            </Suspense>
+          </CustomError>
         </FlexContainer>
       </PaddedContainer>
     </section>
