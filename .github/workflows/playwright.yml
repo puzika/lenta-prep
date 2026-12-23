@@ -18,7 +18,10 @@ jobs:
          - name: Install Playwright Browsers
            run: pnpm exec playwright install --with-deps
          - name: Run Playwright tests
-           run: pnpm run storybook && pnpm exec playwright test
+           run: |
+              pnpm run storybook --ci &
+              pnpm dlx wait-on --timeout 120000 http://localhost:6006
+              pnpm exec playwright test
          - uses: actions/upload-artifact@v4
            if: ${{ !cancelled() }}
            with:
